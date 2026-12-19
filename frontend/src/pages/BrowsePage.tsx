@@ -107,8 +107,8 @@ export function BrowsePage() {
                   setQ(e.target.value);
                   resetToFirstPage();
                 }}
-                placeholder="Name or part number"
-                className={`${inputClass} font-mono`}
+                placeholder="Name or part no."
+                className={`${inputClass} font-mono placeholder:font-sans`}
               />
             </div>
             <button
@@ -134,12 +134,13 @@ export function BrowsePage() {
             </button>
           </div>
 
-          {/* Phones: hidden until "Filters" is tapped, then a 2-column grid
-              so all four fit in roughly one thumb's reach. md and up:
-              always visible, one column, exactly as before. */}
+          {/* Phones: hidden until "Filters" is tapped. One column below
+              480px: at 375px two columns left ~90px per select, which cut
+              "All categories" to "All categ". Two columns from 480px. md and
+              up: always visible, one column, exactly as before. */}
           <div
             id="browse-filters"
-            className={`${filtersOpen ? 'grid' : 'hidden'} grid-cols-2 gap-x-3 gap-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 md:block md:space-y-6 md:rounded-none md:border-0 md:bg-transparent md:p-0`}
+            className={`${filtersOpen ? 'grid' : 'hidden'} grid-cols-1 min-[480px]:grid-cols-2 gap-x-3 gap-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 md:block md:space-y-6 md:rounded-none md:border-0 md:bg-transparent md:p-0`}
           >
 
           <div>

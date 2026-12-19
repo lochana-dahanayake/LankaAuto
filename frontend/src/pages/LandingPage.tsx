@@ -189,14 +189,14 @@ export function LandingPage() {
 
         {/* Content */}
         <motion.div style={{ y: heroContentY }} className="relative z-10 flex w-full max-w-7xl flex-col items-center text-center px-6 reveal reveal-slow reveal-visible">
-          <h1 className="font-display text-[3.25rem] leading-none font-extrabold tracking-[-0.03em] text-white sm:text-7xl lg:text-[7rem]">
+          <h1 className="font-display text-[clamp(2.5rem,13vw,3.25rem)] leading-none font-extrabold tracking-[-0.03em] text-white sm:text-7xl lg:text-[7rem]">
             LANKA<span className="text-safety">AUTO</span>
           </h1>
           {/* Tracking is size-specific: the wide 0.4em spacing only works
               at desktop size — at phone size it broke this line into three
               ragged rows. Tighter on small screens, and split on purpose so
               it wraps at a meaningful point. */}
-          <p className="mt-5 font-sans text-xs font-bold uppercase tracking-[0.22em] text-white/85 drop-shadow-md sm:mt-8 sm:text-xl sm:tracking-[0.4em]">
+          <p className="mt-5 font-sans text-xs font-bold uppercase tracking-[0.15em] text-white/85 drop-shadow-md sm:mt-8 sm:text-xl sm:tracking-[0.4em]">
             Japanese Motor Vehicle Spares
             <span className="mt-1.5 block text-safety/90 sm:mt-0 sm:inline sm:text-white/85">
               <span className="hidden sm:inline"> · </span>Since {SHOP.founded}
@@ -216,7 +216,9 @@ export function LandingPage() {
             }}
             className="chrome-glass mt-9 flex w-full max-w-xl items-center gap-2 rounded-full border border-white/15 bg-graphite/60 p-1.5 pl-5 shadow-elevated backdrop-blur-xl transition-colors focus-within:border-safety/70 sm:mt-12"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-5 shrink-0 text-chalk/50" aria-hidden="true">
+            {/* Icon hidden below 400px: on a 375px phone it cost the ~28px
+                the placeholder needed, and the button already says Search. */}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="hidden size-5 shrink-0 text-chalk/50 min-[400px]:block" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path strokeLinecap="round" d="M20 20l-3.5-3.5" />
             </svg>
@@ -231,18 +233,18 @@ export function LandingPage() {
               enterKeyHint="search"
               value={heroQuery}
               onChange={(e) => setHeroQuery(e.target.value)}
-              placeholder="Part number or name"
+              placeholder="Part no. or name"
               className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-white placeholder:text-chalk/45 focus:outline-none"
             />
             <button
               type="submit"
-              className="pressable shrink-0 rounded-full bg-safety px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#ff6b36]"
+              className="pressable shrink-0 rounded-full bg-safety px-4 py-3 sm:px-5 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#ff6b36]"
             >
               Search
             </button>
           </form>
 
-          <div className="mt-5 flex items-center gap-5 text-sm font-semibold text-chalk/80">
+          <div className="mt-5 flex items-center gap-4 whitespace-nowrap text-sm font-semibold text-chalk/80 sm:gap-5">
             <Link to="/browse" className="pressable flex min-h-11 items-center gap-1.5 transition-colors hover:text-white">
               Browse all parts <span aria-hidden="true" className="text-safety">→</span>
             </Link>
